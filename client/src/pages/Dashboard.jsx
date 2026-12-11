@@ -5,14 +5,15 @@ import { SLOTS } from '../constants.js';
 import { formatDate, todayString } from '../dates.js';
 import ReadingForm from '../components/ReadingForm.jsx';
 import ReadingsList from '../components/ReadingsList.jsx';
+import Reports from '../components/Reports.jsx';
 
-// Reports are added in the next step.
 export default function Dashboard() {
   const { user, logout } = useAuth();
   const [date, setDate] = useState(todayString());
   const [readings, setReadings] = useState([]);
   const [editing, setEditing] = useState(null);
   const [loadError, setLoadError] = useState('');
+  const [version, setVersion] = useState(0); // bumped whenever readings change, to refresh reports
 
   const load = useCallback(async () => {
     try {
@@ -39,6 +40,7 @@ export default function Dashboard() {
       await api('/readings', { method: 'POST', body: fields });
     }
     setEditing(null);
+    setVersion((v) => v + 1);
     if (fields.date === date) await load();
     else setDate(fields.date); // jump to the day that was just saved
   }
@@ -48,6 +50,7 @@ export default function Dashboard() {
     try {
       await api(`/readings/${reading.id}`, { method: 'DELETE' });
       if (editing && editing.id === reading.id) setEditing(null);
+      setVersion((v) => v + 1);
       await load();
     } catch (err) {
       setLoadError(err.message);
@@ -83,6 +86,12 @@ export default function Dashboard() {
         </div>
         {loadError && <p className="error" role="alert">{loadError}</p>}
         <ReadingsList readings={readings} onEdit={setEditing} onDelete={remove} />
+      </section>
+
+      <section className="panel">
+        <h2>Reports</h2>
+        <p className="hint">Based on the selected day above.</p>
+        <Reports date={date} refreshKey={version} />
       </section>
     </main>
   );

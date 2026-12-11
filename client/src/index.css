@@ -33,3 +33,17 @@ button.danger { background: #fee2e2; color: #b91c1c; }
 .readings .value { font-weight: 600; font-size: 1.1rem; }
 .readings small { font-weight: 400; color: #6b7280; }
 .empty { color: #6b7280; text-align: center; padding: 1rem 0; }
+
+/* Reports */
+.hint { margin: -.4rem 0 1rem; color: #6b7280; font-size: .9rem; }
+.reports { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.report-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem; }
+.report-card h3 { margin: 0; color: #7c3aed; }
+.range { margin: .15rem 0 .75rem; color: #6b7280; font-size: .85rem; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0; }
+.stats div { background: #f5f3ff; border-radius: 8px; padding: .5rem .6rem; }
+.stats dt { font-size: .75rem; color: #6b7280; }
+.stats dd { margin: 0; font-size: 1.3rem; font-weight: 700; }
+.unit { margin: .5rem 0 0; font-size: .75rem; color: #6b7280; }
+.report-readings { list-style: none; padding: 0; margin: .75rem 0 0; font-size: .9rem; }
+.report-readings li { display: flex; justify-content: space-between; padding: .3rem 0; border-top: 1px solid #f3f4f6; }

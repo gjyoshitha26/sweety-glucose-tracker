@@ -1,3 +1,5 @@
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 // Today's date as YYYY-MM-DD in the browser's local time.
 export function todayString(now = new Date()) {
   const y = now.getFullYear();
@@ -6,8 +8,19 @@ export function todayString(now = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
+const parts = (dateStr) => dateStr.split('-').map(Number);
+
 // "2026-10-15" -> "15 Oct 2026"
 export function formatDate(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const [y, m, d] = parts(dateStr);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+// ("2026-10-01", "2026-10-15") -> "1 Oct – 15 Oct 2026"; same day -> "15 Oct 2026".
+export function formatRange(from, to) {
+  if (from === to) return formatDate(to);
+  const [fy, fm, fd] = parts(from);
+  const [ty] = parts(to);
+  if (fy !== ty) return `${formatDate(from)} – ${formatDate(to)}`;
+  return `${fd} ${MONTHS[fm - 1]} – ${formatDate(to)}`;
 }
