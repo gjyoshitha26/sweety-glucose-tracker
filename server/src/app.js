@@ -12,6 +12,7 @@ app.use((req, res, next) => {
 
 app.use('/auth', require('./routes/auth'));
 app.use('/readings', require('./routes/readings'));
+app.use('/reports', require('./routes/reports'));
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });

@@ -49,6 +49,9 @@ Schema: [server/db/schema.sql](server/db/schema.sql). Rules like value 40–600,
 | POST | /readings | Bearer token | `{ date, slot, value }` -> created reading |
 | PUT | /readings/:id | Bearer token | replace date, slot and value of your reading |
 | DELETE | /readings/:id | Bearer token | delete your reading |
+| GET | /reports | Bearer token | `?date=YYYY-MM-DD` (default today, not in the future) -> daily, month-to-date and previous-month reports |
+
+Reports return `{ count, highest, lowest, average }` per range (average rounded to 1 decimal). With no readings, `count` is 0 and the other values are `null`. The daily report also lists each reading with its slot.
 
 Slots: `morning`, `after_breakfast`, `after_lunch`, `after_dinner`. Validation failures return `{ "error": "<message>" }` with 400 (bad input) or 409 (duplicate slot / day already has 4 readings). A reading that belongs to someone else returns 404.
 
