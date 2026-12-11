@@ -24,7 +24,18 @@ cd server && npm install
 
 ## Database setup
 
-_TODO_
+1. Install PostgreSQL and create a database:
+   ```bash
+   createdb sweety
+   ```
+2. Set `DATABASE_URL` in `.env` (see `.env.example`).
+3. Create the tables:
+   ```bash
+   cd server
+   npm run db:migrate
+   ```
+
+Schema: [server/db/schema.sql](server/db/schema.sql). Rules like value 40–600, the 4 allowed slots and one reading per slot per day are enforced by database constraints as well as by API validation.
 
 ## Run
 
