@@ -82,7 +82,22 @@ The client reads `VITE_API_URL` (default `http://localhost:5000`) from the root 
 
 ## Tests
 
-_TODO_
+```bash
+cd server
+npm test
+```
+
+Uses Node's built-in test runner (no extra packages).
+
+| File | What it covers | Needs database |
+|---|---|---|
+| `test/validation.test.js` | reading rules: required value, 40–600 whole numbers, future dates, slots | no |
+| `test/reports.test.js` | report date ranges (month/year boundaries, leap years) and stats rounding | no |
+| `test/seed.test.js` | seed data never breaks the API rules | no |
+| `test/http.test.js` | auth required on every protected route, input errors, no-body requests | no |
+| `test/integration.test.js` | register/login, duplicate slot, max 4 per day, edit/delete, users cannot touch each other's readings, report numbers | yes |
+
+The integration tests use `DATABASE_URL` (start Postgres and run `npm run db:migrate` first). They are skipped automatically if the database is not reachable. They create their own users with unique emails and delete them afterwards, so they do not touch your demo data.
 
 ## Seed demo data
 
