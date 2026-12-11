@@ -20,6 +20,7 @@ git clone https://github.com/gjyoshitha26/sweety-glucose-tracker.git
 cd sweety-glucose-tracker
 cp .env.example .env   # then edit the values
 cd server && npm install
+cd ../client && npm install
 ```
 
 ## Database setup
@@ -70,7 +71,14 @@ npm start      # plain node
 Check it works: http://localhost:5000/health returns `{"status":"ok"}`.
 
 ### Client
-_TODO_
+
+```bash
+cd client
+npm run dev      # http://localhost:5173
+npm run build    # production build
+```
+
+The client reads `VITE_API_URL` (default `http://localhost:5000`) from the root `.env`. Start the server first. The token is kept in `localStorage`.
 
 ## Tests
 
