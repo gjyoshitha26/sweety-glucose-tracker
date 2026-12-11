@@ -45,6 +45,12 @@ Schema: [server/db/schema.sql](server/db/schema.sql). Rules like value 40–600,
 | POST | /auth/register | no | name, email, password (min 8 chars) -> user + token |
 | POST | /auth/login | no | email, password -> user + token |
 | GET | /auth/me | Bearer token | current user |
+| GET | /readings | Bearer token | your readings, newest first. Optional `?date=YYYY-MM-DD` |
+| POST | /readings | Bearer token | `{ date, slot, value }` -> created reading |
+| PUT | /readings/:id | Bearer token | replace date, slot and value of your reading |
+| DELETE | /readings/:id | Bearer token | delete your reading |
+
+Slots: `morning`, `after_breakfast`, `after_lunch`, `after_dinner`. Validation failures return `{ "error": "<message>" }` with 400 (bad input) or 409 (duplicate slot / day already has 4 readings). A reading that belongs to someone else returns 404.
 
 Passwords are hashed with bcrypt (bcryptjs). Send the token as `Authorization: Bearer <token>`.
 
