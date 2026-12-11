@@ -13,7 +13,14 @@ client/   React frontend
 
 ## Install
 
-_TODO_
+Requires Node.js 18+ and PostgreSQL.
+
+```bash
+git clone https://github.com/gjyoshitha26/sweety-glucose-tracker.git
+cd sweety-glucose-tracker
+cp .env.example .env   # then edit the values
+cd server && npm install
+```
 
 ## Database setup
 
@@ -22,7 +29,14 @@ _TODO_
 ## Run
 
 ### Server
-_TODO_
+
+```bash
+cd server
+npm run dev    # auto-reload (nodemon)
+npm start      # plain node
+```
+
+Check it works: http://localhost:5000/health returns `{"status":"ok"}`.
 
 ### Client
 _TODO_
