@@ -78,7 +78,17 @@ _TODO_
 
 ## Seed demo data
 
-_TODO_
+```bash
+cd server
+npm run db:seed
+```
+
+Creates a demo user with about two months of sample readings (some days have fewer than 4, so every report has data). Log in with:
+
+- Email: `demo@example.com`
+- Password: `demo1234`
+
+Running it again resets the demo user's data. It refuses to run when `NODE_ENV=production`.
 
 ## Notes
 
