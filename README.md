@@ -24,10 +24,11 @@ cd server && npm install
 
 ## Database setup
 
-1. Install PostgreSQL and create a database:
+1. Start PostgreSQL with Docker (creates a `sweety` database):
    ```bash
-   createdb sweety
+   docker compose up -d
    ```
+   Or install PostgreSQL yourself and run `createdb sweety`.
 2. Set `DATABASE_URL` in `.env` (see `.env.example`).
 3. Create the tables:
    ```bash
@@ -36,6 +37,16 @@ cd server && npm install
    ```
 
 Schema: [server/db/schema.sql](server/db/schema.sql). Rules like value 40–600, the 4 allowed slots and one reading per slot per day are enforced by database constraints as well as by API validation.
+
+## API
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| POST | /auth/register | no | name, email, password (min 8 chars) -> user + token |
+| POST | /auth/login | no | email, password -> user + token |
+| GET | /auth/me | Bearer token | current user |
+
+Passwords are hashed with bcrypt (bcryptjs). Send the token as `Authorization: Bearer <token>`.
 
 ## Run
 

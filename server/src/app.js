@@ -5,6 +5,12 @@ const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
+app.use((req, res, next) => {
+  req.body = req.body || {}; // Express 5 leaves body undefined when none is sent
+  next();
+});
+
+app.use('/auth', require('./routes/auth'));
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
