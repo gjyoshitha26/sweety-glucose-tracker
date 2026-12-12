@@ -2,7 +2,12 @@
 
 MERN-style app (Node.js + Express + PostgreSQL + React) to record up to 4 daily blood glucose readings and view daily / monthly reports.
 
-> Work in progress. Sections below are filled in as features are built.
+## Features
+
+- Sign up and log in (bcrypt-hashed passwords, JWT). Each user only sees their own readings.
+- Add, view, edit and delete glucose readings in 4 daily slots, with clear validation messages.
+- Daily, month-to-date and previous-month reports: highest, lowest, average and count, with an empty state.
+- Seed script with a demo user, Docker Compose for PostgreSQL, and automated tests.
 
 ## Project structure
 
@@ -13,7 +18,7 @@ client/   React frontend
 
 ## Install
 
-Requires Node.js 18+ and PostgreSQL.
+Requires Node.js 22 or newer (developed and tested on Node 24) and PostgreSQL 16.
 
 ```bash
 git clone https://github.com/gjyoshitha26/sweety-glucose-tracker.git
