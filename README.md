@@ -18,7 +18,7 @@ Log in as the demo user (`demo@example.com` / `demo1234`) after running the seed
 | **Sign up / log in** | ![Sign up and log in](screenshots/01-login.png) |
 | **Daily readings and add form** | ![Daily readings](screenshots/02-daily-readings.png) |
 | **Validation error** | ![Validation error](screenshots/03-validation-error.png) |
-| **Reports** (daily, month to date, previous month) | ![Reports](screenshots/04-reports.png) |
+| **Reports** (daily, month to date, monthly) | ![Reports](screenshots/04-reports.png) |
 | **Empty state** (a day with no readings) | ![Empty state](screenshots/05-empty-state.png) |
 
 ## Project structure
@@ -143,7 +143,7 @@ Running it again resets the demo user's data. It refuses to run when `NODE_ENV=p
 - Asking for another user's reading returns 404, not 403, so the API does not reveal which ids exist.
 
 **Reports**
-- "Previous month" means the month before the month of the *selected* date, not before today. For 15 Oct 2026 it is 1–30 Sep 2026.
+- The "Monthly" report is the whole previous month. That means the month before the month of the *selected* date, not before today. For 15 Oct 2026 it is 1–30 Sep 2026.
 - The selected report date cannot be in the future, the same as for readings.
 - The average is rounded to 1 decimal, with .5 rounding up. A range with no readings returns `count: 0` and `null` values, and the UI shows an empty state.
 - The 3 reports come from one `GET /reports?date=` call, and the cards refresh after any add, edit or delete.

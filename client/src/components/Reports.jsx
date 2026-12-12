@@ -30,7 +30,7 @@ export default function Reports({ date, refreshKey }) {
     <div className="reports">
       <ReportCard title="Daily" range={reports.daily.range} stats={reports.daily.stats} readings={reports.daily.readings} />
       <ReportCard title="Month to date" range={reports.monthToDate.range} stats={reports.monthToDate.stats} />
-      <ReportCard title="Previous month" range={reports.previousMonth.range} stats={reports.previousMonth.stats} />
+      <ReportCard title="Monthly (previous month)" range={reports.previousMonth.range} stats={reports.previousMonth.stats} />
     </div>
   );
 }
