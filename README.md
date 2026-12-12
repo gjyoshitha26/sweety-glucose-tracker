@@ -9,6 +9,18 @@ MERN-style app (Node.js + Express + PostgreSQL + React) to record up to 4 daily 
 - Daily, month-to-date and previous-month reports: highest, lowest, average and count, with an empty state.
 - Seed script with a demo user, Docker Compose for PostgreSQL, and automated tests.
 
+## Screenshots
+
+Log in as the demo user (`demo@example.com` / `demo1234`) after running the seed script.
+
+| | |
+|---|---|
+| **Sign up / log in** | ![Sign up and log in](screenshots/01-login.png) |
+| **Daily readings and add form** | ![Daily readings](screenshots/02-daily-readings.png) |
+| **Validation error** | ![Validation error](screenshots/03-validation-error.png) |
+| **Reports** (daily, month to date, previous month) | ![Reports](screenshots/04-reports.png) |
+| **Empty state** (a day with no readings) | ![Empty state](screenshots/05-empty-state.png) |
+
 ## Project structure
 
 ```
