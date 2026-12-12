@@ -123,7 +123,7 @@ itDb('users cannot see, edit or delete each other\'s readings', async () => {
   const mine = (await addReading('alice', { date: '2020-06-06', slot: 'morning', value: 99 })).body.reading;
 
   assert.deepEqual((await api('/readings', { token: tokens.bob })).body.readings, []);
-  assert.equal((await api(`/readings/${mine.id}`, { method: 'PUT', token: tokens.bob, body: { date: '2020-06-06', slot: 'morning', value: 1 } })).status, 404);
+  assert.equal((await api(`/readings/${mine.id}`, { method: 'PUT', token: tokens.bob, body: { date: '2020-06-06', slot: 'morning', value: 100 } })).status, 404);
   assert.equal((await api(`/readings/${mine.id}`, { method: 'DELETE', token: tokens.bob })).status, 404);
 
   // still intact for alice
