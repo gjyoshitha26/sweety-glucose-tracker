@@ -116,7 +116,40 @@ Running it again resets the demo user's data. It refuses to run when `NODE_ENV=p
 ## Notes
 
 ### Assumptions
-_TODO_
+
+**Readings**
+- A value must be a whole number from 40 to 600 mg/dl. Decimals and text get the same "between 40 and 600" message.
+- "Date cannot be in the future" is checked against the server's local date, and in the browser against the user's local date. A user in a very different timezone could see a one-day difference around midnight. There is no per-user timezone.
+- The 4 slots are stored as keys (`morning`, `after_breakfast`, `after_lunch`, `after_dinner`) and shown with friendly labels.
+- Because there are exactly 4 slots and only one reading per slot per day is allowed, the "max 4 per day" rule can only ever trigger when a day is already full. In that case the user sees the "4 readings" message, not the "duplicate slot" one.
+- Editing a reading replaces its date, slot and value (`PUT`). The same rules apply, and a reading does not count against itself.
+- Asking for another user's reading returns 404, not 403, so the API does not reveal which ids exist.
+
+**Reports**
+- "Previous month" means the month before the month of the *selected* date, not before today. For 15 Oct 2026 it is 1–30 Sep 2026.
+- The selected report date cannot be in the future, the same as for readings.
+- The average is rounded to 1 decimal, with .5 rounding up. A range with no readings returns `count: 0` and `null` values, and the UI shows an empty state.
+- The 3 reports come from one `GET /reports?date=` call, and the cards refresh after any add, edit or delete.
+
+**Accounts and security**
+- Passwords must be at least 8 characters and are hashed with bcrypt (`bcryptjs`, so it installs without a native build on Windows). Emails are unique regardless of letter case.
+- Login uses the same error for an unknown email and a wrong password, so nobody can check which emails exist.
+- Login returns a JWT that lasts 1 day (`JWT_EXPIRES_IN`) and is kept in `localStorage`. This is simple, but a script injected into the page could read it.
+- Rules are enforced in three places: the browser (instant feedback), the API (the messages users see) and database constraints (value range, allowed slots, one reading per slot per day, unique email). The database is the last line of defence, for example when two requests arrive at the same moment.
+
+**Other**
+- The demo user and sample data are generated from a fixed seed, so they are the same every run. Re-running `npm run db:seed` resets only the demo user.
+- The integration tests create their own users with unique emails and delete them when done. They use the database in `DATABASE_URL`, so run them against a development database.
+- There is no migration framework. `db/schema.sql` is written to be safe to run more than once.
 
 ### What I'd improve with more time
-_TODO_
+
+- **Sessions:** use short-lived access tokens with an httpOnly cookie and a refresh token, instead of `localStorage`. Add a log out that invalidates the token.
+- **API hardening:** rate limiting on login and register, `helmet` security headers, and stricter email checks or email verification.
+- **Timezones:** store each user's timezone so "today" and the future-date rule are always correct for them.
+- **Frontend tests:** React Testing Library tests for the reading form (all error messages) and the reports cards.
+- **Pagination and charts:** `?page=&limit=` on `GET /readings`, and a line chart of the month's readings.
+- **Database tooling:** a real migration tool with versioned migrations, and a separate test database so the integration tests never touch development data.
+- **Delivery:** CI that runs the tests on every push, and a Dockerfile for the server and client (only PostgreSQL is in `docker-compose.yml` today).
+- **Product:** colour hints for low and high readings, mmol/L as an option, an export to CSV, and the optional doctor role.
+- **UI polish:** an accessibility check with a screen reader, a nicer layout on small phones, and in-page confirmations instead of the browser's `confirm` pop-up for delete.
